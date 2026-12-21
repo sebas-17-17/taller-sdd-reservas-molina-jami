@@ -9,5 +9,5 @@
 
 ## Implementación (`ServicioReservas.java`)
 
-- [ ] Implementar `cancelar(int idReserva, String estudiante, LocalDateTime ahora)` en `ServicioReservas` cubriendo CA-06, CA-07, CA-08 y CA-09
-- [ ] Verificar que `CancelarTest.java` incluya `// Verifica: CA-xx` en cada prueba y que el pipeline termine en verde (9 de 9)
+- [x] Implementar `cancelar(int idReserva, String estudiante, LocalDateTime ahora)` en `ServicioReservas` cubriendo CA-06, CA-07, CA-08 y CA-09
+- [x] Verificar que `CancelarTest.java` incluya `// Verifica: CA-xx` en cada prueba y que el pipeline termine en verde (9 de 9)
