@@ -2,10 +2,10 @@
 
 ## Pruebas (`src/test/java/reservas/CancelarTest.java`)
 
-- [ ] Escribir prueba para CA-06: cancelar una reserva propia con al menos 1 hora de anticipación (incluyendo exactamente 1 hora antes), verificando que se libera el laboratorio y el límite del estudiante
-- [ ] Escribir prueba para CA-07: rechazar cancelación tardía con menos de 1 hora de anticipación y verificar excepción y mensaje exacto
-- [ ] Escribir prueba para CA-08: rechazar cancelación de una reserva de otro estudiante y verificar excepción y mensaje exacto
-- [ ] Escribir prueba para CA-09: rechazar cancelación de una reserva inexistente y verificar excepción y mensaje exacto
+- [x] Escribir prueba para CA-06: cancelar una reserva propia con al menos 1 hora de anticipación (incluyendo exactamente 1 hora antes), verificando que se libera el laboratorio y el límite del estudiante
+- [x] Escribir prueba para CA-07: rechazar cancelación tardía con menos de 1 hora de anticipación y verificar excepción y mensaje exacto
+- [x] Escribir prueba para CA-08: rechazar cancelación de una reserva de otro estudiante y verificar excepción y mensaje exacto
+- [x] Escribir prueba para CA-09: rechazar cancelación de una reserva inexistente y verificar excepción y mensaje exacto
 
 ## Implementación (`ServicioReservas.java`)
 
