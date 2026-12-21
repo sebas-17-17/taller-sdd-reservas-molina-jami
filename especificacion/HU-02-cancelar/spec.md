@@ -11,4 +11,4 @@
 
 ## Fuera de alcance
 
-- [COMPLETAR: algo que esta historia NO incluye]
+- Modificación y reprogramación de reservas existentes.
