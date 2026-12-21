@@ -82,5 +82,26 @@ public class ServicioReservas {
         return true;
     }
 
-    // HU-02 · Cancelar una reserva: el método se agrega aquí, siguiendo especificacion/HU-02-cancelar.
+    /**
+     * HU-02 · Cancelar una reserva.
+     * Reglas asumidas por ausencia de especificacion/HU-02-cancelar:
+     * la reserva debe existir, solo puede cancelarla su dueño y al eliminarla
+     * se liberan el horario y el cupo del estudiante.
+     */
+    public Reserva cancelar(int idReserva, String estudiante) {
+        // La reserva debe existir
+        Reserva reserva = buscar(idReserva);
+        if (reserva == null) {
+            throw new IllegalArgumentException("No existe una reserva con el número " + idReserva);
+        }
+
+        // Solo el estudiante que creó la reserva puede cancelarla
+        if (!reserva.getEstudiante().equals(estudiante)) {
+            throw new IllegalStateException("Solo el estudiante que realizó la reserva puede cancelarla");
+        }
+
+        // Se elimina de la lista para liberar horario y cupo (sin reutilizar id)
+        reservas.remove(reserva);
+        return reserva;
+    }
 }
