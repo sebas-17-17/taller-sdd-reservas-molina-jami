@@ -14,6 +14,7 @@ public class ServicioReservas {
     public static final int HORA_APERTURA = 7;
     public static final int HORA_CIERRE = 21;
     public static final int MAX_RESERVAS_POR_ESTUDIANTE = 2;
+    public static final int HORAS_ANTICIPACION_CANCELACION = 1;
 
     private final List<Reserva> reservas = new ArrayList<>();
     private int siguienteId = 1;
@@ -82,26 +83,25 @@ public class ServicioReservas {
         return true;
     }
 
-    /**
-     * HU-02 · Cancelar una reserva.
-     * Reglas asumidas por ausencia de especificacion/HU-02-cancelar:
-     * la reserva debe existir, solo puede cancelarla su dueño y al eliminarla
-     * se liberan el horario y el cupo del estudiante.
-     */
-    public Reserva cancelar(int idReserva, String estudiante) {
-        // La reserva debe existir
+    /** HU-02 · Cancelar una reserva (CA-06 a CA-09). */
+    public void cancelar(int idReserva, String estudiante, LocalDateTime ahora) {
+        // CA-09: la reserva debe existir
         Reserva reserva = buscar(idReserva);
         if (reserva == null) {
-            throw new IllegalArgumentException("No existe una reserva con el número " + idReserva);
+            throw new IllegalArgumentException("La reserva no existe");
         }
 
-        // Solo el estudiante que creó la reserva puede cancelarla
+        // CA-08: solo quien hizo la reserva puede cancelarla
         if (!reserva.getEstudiante().equals(estudiante)) {
-            throw new IllegalStateException("Solo el estudiante que realizó la reserva puede cancelarla");
+            throw new IllegalStateException("Solo quien hizo la reserva puede cancelarla");
         }
 
-        // Se elimina de la lista para liberar horario y cupo (sin reutilizar id)
+        // CA-07: se requiere al menos una hora de anticipación
+        if (ahora.isAfter(reserva.getInicio().minusHours(HORAS_ANTICIPACION_CANCELACION))) {
+            throw new IllegalStateException("Solo se puede cancelar con al menos 1 hora de anticipación");
+        }
+
+        // CA-06: elimina la reserva y libera el horario y el cupo del estudiante
         reservas.remove(reserva);
-        return reserva;
     }
 }
